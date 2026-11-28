@@ -1,0 +1,65 @@
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,intersections,positioning}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{FreshBlue}{RGB}{35,85,155}
+\definecolor{mygreen}{RGB}{35,125,90}
+\definecolor{myred}{RGB}{185,65,65}
+\definecolor{myorange}{RGB}{205,125,45}
+\definecolor{SoftBlue}{RGB}{241,246,252}
+\definecolor{SoftGreen}{RGB}{241,248,244}
+\definecolor{SoftGray}{RGB}{247,248,250}
+
+\hypersetup{colorlinks=true,linkcolor=FreshBlue,urlcolor=FreshBlue}
+\setlength{\parindent}{2em}
+\setlist[enumerate]{itemsep=0.35em,topsep=0.35em}
+\setlist[itemize]{itemsep=0.25em,topsep=0.25em}
+
+\newtcolorbox{problembox}[1][]{
+  enhanced,breakable,colback=SoftBlue,colframe=FreshBlue,
+  boxrule=0.6pt,arc=1mm,title={#1},fonttitle=\bfseries
+}
+\newtcolorbox{signalbox}[1][]{
+  enhanced,breakable,colback=SoftGreen,colframe=mygreen,
+  boxrule=0.5pt,arc=1mm,title={#1},fonttitle=\bfseries
+}
+\newtcolorbox{notebox}[1][]{
+  enhanced,breakable,colback=SoftGray,colframe=gray!65,
+  boxrule=0.45pt,arc=1mm,title={#1},fonttitle=\bfseries
+}
+
+\newcommand{\vect}[1]{\overrightarrow{#1}}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries 圆锥曲线专题}\\[0.4em]
+  {\large 专题名称}
+\end{center}
+
+\section*{破题信号}
+看到题目中的……，优先考虑……
+
+\section*{核心模型}
+写出模型条件、结论和必要推导。
+
+\begin{problembox}[例题]
+保留完整原题、选项和所有小问。
+\end{problembox}
+
+\begin{signalbox}[思路探路]
+说明如何从条件联想到模型。快捷结论用于找方向，不替代下面的证明。
+\end{signalbox}
+
+\subsection*{规范解答}
+按高中数学方法逐步书写，补出关键通分、代入、因式分解和特殊情况。
+
+\begin{notebox}[注：防坑指南]
+在核心方法之后集中说明斜率不存在、退化、分母为零、分支和端点条件。
+\end{notebox}
+\end{document}

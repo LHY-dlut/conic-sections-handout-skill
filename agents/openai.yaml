@@ -1,0 +1,4 @@
+interface:
+  display_name: "高中圆锥曲线讲义编审"
+  short_description: "把多份圆锥曲线资料整理成高中教学规范的 LaTeX/TikZ 讲义"
+  default_prompt: "使用 $conic-sections-handout。先登记并审阅我提供的 PDF/PPT，建立知识点、术语、公式和原题索引；保留指定必留题和原始题型；优先采用适合高中生的原资料证明步骤；用高中卷面规范写完整解答，并为关键构型制作准确 TikZ 图；最后编译并检查 LaTeX 工程。"
