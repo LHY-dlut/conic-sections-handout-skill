@@ -2,7 +2,7 @@
 name: conic-sections-handout
 description: 将高中圆锥曲线相关 PDF、PPT、扫描图片和题库整理为知识体系完整、符合高中教学与高考卷面规范的 LaTeX/TikZ 讲义。用于多资料审阅、知识归类、原题保留、证明重写、几何配图、学生练习版和教师解析版制作。
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   language: "zh-CN"
 ---
 
@@ -217,6 +217,9 @@ metadata:
 ## 7. LaTeX 工程与版式
 
 - 默认使用 XeLaTeX 与 `ctex` 处理简体中文；
+- 字体方案默认选 `academic`。用户需要文楷气质时，可选 `wenkai`（文楷中文正文）或 `hybrid`（文楷标题与例题标题，衬线中文正文）；三种方案均保持英文正文和数学公式字族一致。按专题用途和用户要求选择，不将字体偏好改写为数学内容规则；
+- 生成讲义时复制 `templates/lesson-starter.tex` 与 `templates/font-profiles.tex` 到同一工程目录，只修改 `\handoutfontprofile` 的值即可切换。详细依赖、已安装字体与本地 `fonts/` 文件两种方式见 [字体方案](references/font-profiles.md)；
+- 选择 `wenkai` 或 `hybrid` 时，先确认霞鹜文楷字体可用，并以 XeLaTeX 试编译。若随工程分发字体文件，附带作者的 OFL 许可证及版权声明；
 - 公式使用常规数学宏包；
 - TikZ 图形保留源代码，避免只有不可编辑截图；
 - 统一定理、例题、练习、提示和答案环境；

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- 增加 academic、wenkai、hybrid 三种 XeLaTeX 字体方案，保留 academic 为默认。
+- 模板支持系统字体或讲义工程 `fonts/` 中的霞鹜文楷 Regular 与 Medium 文件。
+- 补充字体依赖、编译验证及 OFL 再分发说明。
+
 ## 1.0.0
 
 - 建立多份高中圆锥曲线资料审阅、知识体系重构、原题保留和术语索引流程。

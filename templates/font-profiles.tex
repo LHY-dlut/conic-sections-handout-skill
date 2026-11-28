@@ -1,0 +1,72 @@
+% XeLaTeX font profiles for lesson-starter.tex.
+% Set \handoutfontprofile to academic, wenkai, or hybrid before \input.
+\providecommand{\handoutfontprofile}{academic}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+
+\IfFontExistsTF{DejaVu Serif}{\setmainfont{DejaVu Serif}}{}
+\IfFontExistsTF{Latin Modern Math}{\setmathfont{Latin Modern Math}}{}
+
+\newcommand{\HandoutTitleFont}{}
+\newcommand{\HandoutNoteFont}{}
+
+\newcommand{\HandoutSerifChinese}{%
+  \IfFontExistsTF{Noto Serif CJK SC}{%
+    \setCJKmainfont{Noto Serif CJK SC}%
+  }{%
+    \PackageWarning{handout-font-profiles}{Noto Serif CJK SC unavailable; using ctex default Chinese font}%
+  }%
+}
+
+\newcommand{\HandoutWenKaiChinese}{%
+  \IfFileExists{fonts/LXGWWenKai-Regular.ttf}{%
+    \IfFileExists{fonts/LXGWWenKai-Medium.ttf}{%
+      \setCJKmainfont[Path=fonts/,UprightFont=LXGWWenKai-Regular.ttf,BoldFont=LXGWWenKai-Medium.ttf]{LXGW WenKai}%
+      \setCJKfamilyfont{handoutwenkai}[Path=fonts/,UprightFont=LXGWWenKai-Regular.ttf,BoldFont=LXGWWenKai-Medium.ttf]{LXGW WenKai}%
+    }{%
+      \PackageError{handout-font-profiles}{Missing fonts/LXGWWenKai-Medium.ttf}{Install the font or provide both Regular and Medium TTF files.}%
+    }%
+  }{%
+    \IfFontExistsTF{LXGW WenKai}{%
+      \setCJKmainfont{LXGW WenKai}%
+      \setCJKfamilyfont{handoutwenkai}{LXGW WenKai}%
+    }{%
+      \PackageError{handout-font-profiles}{LXGW WenKai is unavailable}{Install LXGW WenKai or put its Regular and Medium TTF files in fonts/.}%
+    }%
+  }%
+}
+
+\newcommand{\HandoutSelectFontProfile}{%
+  \ifdefined\handoutfontprofile
+    \ifnum\pdfstrcmp{\handoutfontprofile}{academic}=0
+      \HandoutSerifChinese
+    \else
+      \ifnum\pdfstrcmp{\handoutfontprofile}{wenkai}=0
+        \HandoutWenKaiChinese
+        \renewcommand{\HandoutTitleFont}{\CJKfamily{handoutwenkai}}%
+        \renewcommand{\HandoutNoteFont}{\CJKfamily{handoutwenkai}}%
+      \else
+        \ifnum\pdfstrcmp{\handoutfontprofile}{hybrid}=0
+          \HandoutSerifChinese
+          \IfFileExists{fonts/LXGWWenKai-Regular.ttf}{%
+            \IfFileExists{fonts/LXGWWenKai-Medium.ttf}{%
+              \setCJKfamilyfont{handoutwenkai}[Path=fonts/,UprightFont=LXGWWenKai-Regular.ttf,BoldFont=LXGWWenKai-Medium.ttf]{LXGW WenKai}%
+            }{%
+              \PackageError{handout-font-profiles}{Missing fonts/LXGWWenKai-Medium.ttf}{Install the font or provide both Regular and Medium TTF files.}%
+            }%
+          }{%
+            \IfFontExistsTF{LXGW WenKai}{\setCJKfamilyfont{handoutwenkai}{LXGW WenKai}}{%
+              \PackageError{handout-font-profiles}{LXGW WenKai is unavailable}{Install LXGW WenKai or put its Regular and Medium TTF files in fonts/.}%
+            }%
+          }%
+          \renewcommand{\HandoutTitleFont}{\CJKfamily{handoutwenkai}}%
+          \renewcommand{\HandoutNoteFont}{\CJKfamily{handoutwenkai}}%
+          \ctexset{section/format={\Large\bfseries\HandoutTitleFont}}%
+        \else
+          \PackageError{handout-font-profiles}{Unknown font profile: \handoutfontprofile}{Use academic, wenkai, or hybrid.}%
+        \fi
+      \fi
+    \fi
+  \fi
+}
+\HandoutSelectFontProfile

@@ -8,6 +8,10 @@
 \usepackage{xcolor}
 \usepackage{hyperref}
 
+% Change to wenkai or hybrid only when LXGW WenKai is installed or supplied in fonts/.
+\def\handoutfontprofile{academic}
+\input{font-profiles.tex}
+
 \definecolor{FreshBlue}{RGB}{35,85,155}
 \definecolor{mygreen}{RGB}{35,125,90}
 \definecolor{myred}{RGB}{185,65,65}
@@ -23,22 +27,22 @@
 
 \newtcolorbox{problembox}[1][]{
   enhanced,breakable,colback=SoftBlue,colframe=FreshBlue,
-  boxrule=0.6pt,arc=1mm,title={#1},fonttitle=\bfseries
+  boxrule=0.6pt,arc=1mm,title={#1},fonttitle=\bfseries\HandoutTitleFont
 }
 \newtcolorbox{signalbox}[1][]{
-  enhanced,breakable,colback=SoftGreen,colframe=mygreen,
-  boxrule=0.5pt,arc=1mm,title={#1},fonttitle=\bfseries
+  enhanced,breakable,colback=SoftGreen,colframe=mygreen,fontupper=\HandoutNoteFont,
+  boxrule=0.5pt,arc=1mm,title={#1},fonttitle=\bfseries\HandoutTitleFont
 }
 \newtcolorbox{notebox}[1][]{
-  enhanced,breakable,colback=SoftGray,colframe=gray!65,
-  boxrule=0.45pt,arc=1mm,title={#1},fonttitle=\bfseries
+  enhanced,breakable,colback=SoftGray,colframe=gray!65,fontupper=\HandoutNoteFont,
+  boxrule=0.45pt,arc=1mm,title={#1},fonttitle=\bfseries\HandoutTitleFont
 }
 
 \newcommand{\vect}[1]{\overrightarrow{#1}}
 
 \begin{document}
 \begin{center}
-  {\LARGE\bfseries 圆锥曲线专题}\\[0.4em]
+  {\LARGE\bfseries\HandoutTitleFont 圆锥曲线专题}\\[0.4em]
   {\large 专题名称}
 \end{center}
 
@@ -59,7 +63,7 @@
 \subsection*{规范解答}
 按高中数学方法逐步书写，补出关键通分、代入、因式分解和特殊情况。
 
-\begin{notebox}[注：防坑指南]
+\begin{notebox}[\HandoutNoteFont 注：防坑指南]
 在核心方法之后集中说明斜率不存在、退化、分母为零、分支和端点条件。
 \end{notebox}
 \end{document}
